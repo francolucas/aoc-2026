@@ -24,16 +24,17 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 | 04 | Perilous Pier | Per-color 64-bit bitmask conflict sieve with memoized distance cache (single-word & multi-word paths) | 4m 18s | 709 µs | 14 / 11 | ~$0.37 |
 | 05 | Rhythmic Factory | Allocation-free integer button ops + single level-tracked BFS over 10,000 states using a 1.25 KB stack bitset | 2m 35s | 719 µs | 8 / 8 | ~$0.27 |
 | 06 | Obscured Airfield | Two-corner Manhattan BFS coordinate reconstruction + `D4` symmetry anchor matching | 3m 15s | 312 µs | 10 / 10 | ~$0.32 |
-| **Total** | **Days 1–6 (12 ★)** | | **25m 47s** | **3.32 ms** | **64 / 52** | **~$1.74** |
+| 07 | Lava Flows | Weighted Union-Find (`PotentialDsu`) offset contraction + dynamic Markowitz sparse Gaussian elimination mod `2^61 - 1` | 6m 20s | 1.41 ms | 17 / 17 | ~$0.56 |
+| **Total** | **Days 1–7 (14 ★)** | | **32m 07s** | **4.73 ms** | **81 / 69** | **~$2.30** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*
 
 ### Key Takeaways
 
-- **Blazing total runtime:** All 6 days (12 puzzles) execute in **3.32 ms combined**, with five of the six days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.29/day** (**~\$0.15/star**) across Days 1–6. Thanks to the 95% implicit caching discount (\$0.15/1M), **output + thinking tokens (\$15.00/1M)** account for the majority (~61%) of total spend even inside a single growing session.
-- **Autonomous speed:** Once direct input fetching and answer submission were enabled (Days 5–6), full two-part solutions dropped to **2m 35s–3m 15s** of active time (including ~20 s of Rust LTO compilation).
+- **Blazing total runtime:** All 7 days (14 puzzles) execute in **4.73 ms combined**, with five of the seven days running in under **1 millisecond**.
+- **Cost breakdown:** Roughly **~\$0.33/day** (**~\$0.16/star**) across Days 1–7. Thanks to the 95% implicit caching discount (\$0.15/1M), **output + thinking tokens (\$15.00/1M)** remain the main cost driver, though prefix caching starts growing noticeably by Day 7 inside a single long session.
+- **Autonomous speed:** Fully autonomous days without extra debugging/optimization passes (Days 5–6) completed in **2m 35s–3m 15s** of active time (including ~20 s of Rust LTO compilation); Day 7's coupled underdetermined linear system took **6m 20s** end-to-end.
 
 ## Running Solutions
 
