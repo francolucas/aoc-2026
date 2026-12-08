@@ -25,16 +25,17 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 | 05 | Rhythmic Factory | Allocation-free integer button ops + single level-tracked BFS over 10,000 states using a 1.25 KB stack bitset | 2m 35s | 719 µs | 8 / 8 | ~$0.27 |
 | 06 | Obscured Airfield | Two-corner Manhattan BFS coordinate reconstruction + `D4` symmetry anchor matching | 3m 15s | 312 µs | 10 / 10 | ~$0.32 |
 | 07 | Lava Flows | Weighted Union-Find (`PotentialDsu`) offset contraction + dynamic Markowitz sparse Gaussian elimination mod `2^61 - 1` | 6m 20s | 1.41 ms | 17 / 17 | ~$0.56 |
-| **Total** | **Days 1–7 (14 ★)** | | **32m 07s** | **4.73 ms** | **81 / 69** | **~$2.30** |
+| 08 | Word Pass | Exact `O(length · log log pos)` backward square-root recurrence using `u128::isqrt`, `O(1)` memory (handles position `10^14` directly) | 2m 45s | 6.9 µs | 7 / 7 | ~$0.24 |
+| **Total** | **Days 1–8 (16 ★)** | | **34m 52s** | **4.74 ms** | **88 / 76** | **~$2.54** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*
 
 ### Key Takeaways
 
-- **Blazing total runtime:** All 7 days (14 puzzles) execute in **4.73 ms combined**, with five of the seven days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.33/day** (**~\$0.16/star**) across Days 1–7. Thanks to the 95% implicit caching discount (\$0.15/1M), **output + thinking tokens (\$15.00/1M)** remain the main cost driver, though prefix caching starts growing noticeably by Day 7 inside a single long session.
-- **Autonomous speed:** Fully autonomous days without extra debugging/optimization passes (Days 5–6) completed in **2m 35s–3m 15s** of active time (including ~20 s of Rust LTO compilation); Day 7's coupled underdetermined linear system took **6m 20s** end-to-end.
+- **Blazing total runtime:** All 8 days (16 puzzles) execute in **4.74 ms combined**, with six of the eight days running in under **1 millisecond**.
+- **Cost breakdown:** Roughly **~\$0.32/day** (**~\$0.16/star**) across Days 1–8. Designing Day 8's Part 1 solution directly as an `O(log log pos)` backward recurrence meant Part 2 (`+10^14`) needed only a constant offset — our leanest solve yet (7 steps, 2m 45s, **~\$0.24**).
+- **Autonomous speed:** Clean autonomous days (Days 5, 6, 8) consistently complete both parts in **2m 35s–3m 15s** of active time (including ~20–24 s of Rust LTO compilation).
 
 ## Running Solutions
 
