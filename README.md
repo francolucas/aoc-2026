@@ -26,16 +26,17 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 | 06 | Obscured Airfield | Two-corner Manhattan BFS coordinate reconstruction + `D4` symmetry anchor matching | 3m 15s | 312 µs | 10 / 10 | ~$0.32 |
 | 07 | Lava Flows | Weighted Union-Find (`PotentialDsu`) offset contraction + dynamic Markowitz sparse Gaussian elimination mod `2^61 - 1` | 6m 20s | 1.41 ms | 17 / 17 | ~$0.56 |
 | 08 | Word Pass | Exact `O(length · log log pos)` backward square-root recurrence using `u128::isqrt`, `O(1)` memory (handles position `10^14` directly) | 2m 45s | 6.9 µs | 7 / 7 | ~$0.24 |
-| **Total** | **Days 1–8 (16 ★)** | | **34m 52s** | **4.74 ms** | **88 / 76** | **~$2.54** |
+| 09 | Peaceful Parlor | Sentinel-bordered `O(H · W)` event-driven degree-2 bitmask propagation (P1) + `O(1)` open-chain endpoint no-subloop propagation (P2), zero backtracking | 4m 46s | 2.52 ms | 13 / 13 | ~$0.50 |
+| **Total** | **Days 1–9 (18 ★)** | | **39m 38s** | **7.26 ms** | **101 / 89** | **~$3.04** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*
 
 ### Key Takeaways
 
-- **Blazing total runtime:** All 8 days (16 puzzles) execute in **4.74 ms combined**, with six of the eight days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.32/day** (**~\$0.16/star**) across Days 1–8. Designing Day 8's Part 1 solution directly as an `O(log log pos)` backward recurrence meant Part 2 (`+10^14`) needed only a constant offset — our leanest solve yet (7 steps, 2m 45s, **~\$0.24**).
-- **Autonomous speed:** Clean autonomous days (Days 5, 6, 8) consistently complete both parts in **2m 35s–3m 15s** of active time (including ~20–24 s of Rust LTO compilation).
+- **Blazing total runtime:** All 9 days (18 puzzles) execute in **7.26 ms combined**, with six of the nine days running in under **1 millisecond**.
+- **Cost breakdown:** Roughly **~\$0.34/day** (**~\$0.17/star**) across Days 1–9. By Day 9 inside one continuous session (~138k prefix), implicit cached input (\$0.15/1M) accounts for roughly half of per-day spend alongside output + thinking (\$15.00/1M) — confirming that starting a fresh session per day would keep later-day cost closer to ~\$0.20–\$0.25.
+- **Autonomous speed:** Clean autonomous days complete both parts in **2m 35s–4m 46s** of active time (including ~20–24 s of Rust LTO compilation).
 
 ## Running Solutions
 
