@@ -14,7 +14,10 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
   - Input: **$3.00 / 1M tokens**
   - Implicit context caching: **$0.15 / 1M tokens** (95% discount on repeated conversation prefix)
   - Output (including thinking tokens): **$15.00 / 1M tokens**
-- **Activity & Est. Cost:** Exact LLM inference steps and tool calls from fetching the problem through verified solution. Because exact per-turn token counters are not exposed inside the sandbox, dollar figures are estimates derived from each day's step count, growing cached conversation prefix, new input volume, and output + thinking token volume.
+- **Steps / Tools:**
+  - **Steps** = exact number of LLM inference passes (each user message or tool result triggers a new thinking/generation pass that re-reads the cached conversation prefix + new context, which drives cached-input cost).
+  - **Tools** = exact number of tool invocations executed from fetching the problem through verified solution (reading puzzle pages/inputs, writing or editing Rust files, running `cargo test`/verification scripts, and submitting answers). Steps and tools differ when a single step issues multiple parallel tool calls or replies directly without calling a tool.
+- **Est. Cost:** Because exact per-turn token counters are not exposed inside the sandbox, dollar figures are estimates derived from each day's step count, growing cached conversation prefix, new input volume, and output + thinking token volume.
 
 | Day | Puzzle | Core Technique | Active Solve Time | Solution Runtime (P1 + P2) | Steps / Tools | Est. Cost* |
 | :-: | :--- | :--- | --: | --: | :-: | --: |
