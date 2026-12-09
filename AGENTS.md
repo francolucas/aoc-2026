@@ -1,6 +1,6 @@
 # AGENTS.md — Advent of Code 2026
 
-Instructions for AI coding agents working on this repository in fresh sessions (e.g., starting Day 10+ in a new chat to keep context small and cost flat).
+Instructions for AI coding agents solving Advent of Code 2026 challenges — one fresh chat session per day to keep context small and cost flat.
 
 ## Core Ground Rules
 
@@ -17,7 +17,7 @@ Instructions for AI coding agents working on this repository in fresh sessions (
 The user has authorized **autonomous fetching and answer submission** on `adventofcode.com`:
 
 - **Session cookie location:** `/home/antigravity/.aoc_session` (stored outside the repo with `0600` permissions via `umask 077`).
-- **Important for fresh chats:** Each new conversation runs in a fresh VM, so `/home/antigravity/.aoc_session` will not carry over from previous chats. Check if it exists first; if missing or expired, ask the user once for their `session` cookie (or puzzle input), save it outside the repo at `/home/antigravity/.aoc_session` (`chmod 600`), and never echo it in stdout or git.
+- **Session setup:** Each daily chat starts in a fresh VM, so save the user-provided `session` cookie outside the repo at `/home/antigravity/.aoc_session` (`chmod 600` via `umask 077`) and never echo it in stdout or commit it to git. If `/home/antigravity/.aoc_session` does not exist and no cookie was provided in the prompt, ask the user once.
 - **Endpoints (include a descriptive `User-Agent`, e.g. `-A "github.com/francolucas/aoc-2026"`):**
   - Puzzle description: `GET https://adventofcode.com/2026/day/<D>`
   - Puzzle input (save to `inputs/dayXX.txt`): `GET https://adventofcode.com/2026/day/<D>/input`
@@ -63,7 +63,7 @@ Append a row for the completed day to the table in `README.md`, recalculate the 
 - **Steps / Tools:**
   - `Steps`: exact count of LLM inference passes for that day (from problem fetch through Part 2 submission).
   - `Tools`: exact count of tool calls executed for that day.
-- **Est. Cost:** Estimated from steps, session prefix size (note: fresh single-day sessions have a much smaller cached prefix than multi-day sessions!), new input volume, and output + thinking token volume using the official paid-tier pricing listed in `README.md` (**Gemini 4 Neon — High thinking**: `$3.00 / 1M` uncached input, `$0.15 / 1M` implicit context caching, `$15.00 / 1M` output including thinking tokens). If the user switches models or thinking settings, note the change in `README.md`.
+- **Est. Cost:** Estimated from steps, fresh-session cached prefix (~9k base + that day's context), new input volume, and output + thinking token volume using the official paid-tier pricing listed in `README.md` (**Gemini 4 Neon — High thinking**: `$3.00 / 1M` uncached input, `$0.15 / 1M` implicit context caching, `$15.00 / 1M` output including thinking tokens). If the user switches models or thinking settings, note the change in `README.md`.
 
 ## Repository Layout
 

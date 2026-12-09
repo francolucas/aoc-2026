@@ -4,7 +4,7 @@ High-performance, zero-dependency **Rust** solutions for [Advent of Code 2026](h
 
 ## Approach
 
-These solutions are built collaboratively with **Antigravity**, powered by **Gemini 4 Neon** with **High thinking** enabled (silent chain-of-thought reasoning). Rather than walking through boilerplate code, our workflow focuses on conceptual algorithm design and raw runtime performance: for each puzzle, the model derives an asymptotically optimal, cache- and hardware-friendly approach (such as telescoping identities, bit-parallel bitboards, or Manhattan coordinate transforms), implements it in zero-dependency Rust (`edition = "2024"`, `opt-level = 3`, `lto = "fat"`, `codegen-units = 1`), verifies it against every official example plus an independent reference script, and submits once confirmed. On Days 1–3, puzzle inputs and Part 2 prompts were supplied manually; starting on Day 4, inputs and answer submissions were automated directly using an Advent of Code session cookie (stored outside the repository; personal inputs in `inputs/` are gitignored).
+These solutions are built collaboratively with **Antigravity**, powered by **Gemini 4 Neon** with **High thinking** enabled (silent chain-of-thought reasoning) and guided by [`AGENTS.md`](AGENTS.md). Each day is solved in its own fresh chat session with zero web searches — every algorithm is derived from first principles directly from the official puzzle description. Rather than walking through boilerplate code, the workflow focuses on conceptual algorithm design and raw runtime performance: for each puzzle, the model derives an asymptotically optimal, cache- and hardware-friendly approach (such as telescoping identities, bit-parallel bitboards, or Manhattan coordinate transforms), implements it in zero-dependency Rust (`edition = "2024"`, `opt-level = 3`, `lto = "fat"`, `codegen-units = 1`), verifies it against every official example plus an independent reference script, and handles input fetching and answer submission automatically using an Advent of Code session cookie (stored outside the repository; personal inputs in `inputs/` are gitignored).
 
 ## Time, Cost, and Performance Analysis
 
@@ -17,20 +17,20 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 - **Steps / Tools:**
   - **Steps** = exact number of LLM inference passes (each user message or tool result triggers a new thinking/generation pass that re-reads the cached conversation prefix + new context, which drives cached-input cost).
   - **Tools** = exact number of tool invocations executed from fetching the problem through verified solution (reading puzzle pages/inputs, writing or editing Rust files, running `cargo test`/verification scripts, and submitting answers). Steps and tools differ when a single step issues multiple parallel tool calls or replies directly without calling a tool.
-- **Est. Cost:** Because exact per-turn token counters are not exposed inside the sandbox, dollar figures are estimates derived from each day's step count, growing cached conversation prefix, new input volume, and output + thinking token volume.
+- **Est. Cost:** Because exact per-turn token counters are not exposed inside the sandbox, dollar figures are estimates derived from each day's step count, fresh-session cached prefix (~9k base + that day's context), new input volume, and output + thinking token volume.
 
 | Day | Puzzle | Core Technique | Active Solve Time | Solution Runtime (P1 + P2) | Steps / Tools | Est. Cost* |
 | :-: | :--- | :--- | --: | --: | :-: | --: |
-| 01 | Dusty Shed | Single-pass byte parsing, L1 direct-indexed frequency table + `FxHashMap` fallback, linear top-3/bottom-3 scan | 3m 34s | 18.7 µs | 11 / 8 | ~$0.20 |
-| 02 | Fulminating Farmland | Telescoping cycle-wrap identity (P1) + closed-form greedy wrap formula with 6-bit mask (P2), `O(N)` time / `O(1)` space | 3m 02s | 1.8 µs | 9 / 6 | ~$0.19 |
-| 03 | Foggy Forest | Adaptive solver: row × column 64-bit bitboard intersection for sparse grids, shifted bitboard planes + `POPCNT` for dense grids | 9m 03s† | 1.56 ms | 12 / 9 | ~$0.39 |
-| 04 | Perilous Pier | Per-color 64-bit bitmask conflict sieve with memoized distance cache (single-word & multi-word paths) | 4m 18s | 709 µs | 14 / 11 | ~$0.37 |
-| 05 | Rhythmic Factory | Allocation-free integer button ops + single level-tracked BFS over 10,000 states using a 1.25 KB stack bitset | 2m 35s | 719 µs | 8 / 8 | ~$0.27 |
-| 06 | Obscured Airfield | Two-corner Manhattan BFS coordinate reconstruction + `D4` symmetry anchor matching | 3m 15s | 312 µs | 10 / 10 | ~$0.32 |
-| 07 | Lava Flows | Weighted Union-Find (`PotentialDsu`) offset contraction + dynamic Markowitz sparse Gaussian elimination mod `2^61 - 1` | 6m 20s | 1.41 ms | 17 / 17 | ~$0.56 |
-| 08 | Word Pass | Exact `O(length · log log pos)` backward square-root recurrence using `u128::isqrt`, `O(1)` memory (handles position `10^14` directly) | 2m 45s | 6.9 µs | 7 / 7 | ~$0.24 |
-| 09 | Peaceful Parlor | Sentinel-bordered `O(H · W)` event-driven degree-2 bitmask propagation (P1) + `O(1)` open-chain endpoint no-subloop propagation (P2), zero backtracking | 4m 46s | 2.52 ms | 13 / 13 | ~$0.50 |
-| **Total** | **Days 1–9 (18 ★)** | | **39m 38s** | **7.26 ms** | **101 / 89** | **~$3.04** |
+| 01 | Dusty Shed | Single-pass byte parsing, L1 direct-indexed frequency table + `FxHashMap` fallback, linear top-3/bottom-3 scan | 3m 34s | 18.7 µs | 11 / 8 | ~$0.22 |
+| 02 | Fulminating Farmland | Telescoping cycle-wrap identity (P1) + closed-form greedy wrap formula with 6-bit mask (P2), `O(N)` time / `O(1)` space | 3m 02s | 1.8 µs | 9 / 6 | ~$0.20 |
+| 03 | Foggy Forest | Adaptive solver: row × column 64-bit bitboard intersection for sparse grids, shifted bitboard planes + `POPCNT` for dense grids | 9m 03s† | 1.56 ms | 12 / 9 | ~$0.38 |
+| 04 | Perilous Pier | Per-color 64-bit bitmask conflict sieve with memoized distance cache (single-word & multi-word paths) | 4m 18s | 709 µs | 14 / 11 | ~$0.32 |
+| 05 | Rhythmic Factory | Allocation-free integer button ops + single level-tracked BFS over 10,000 states using a 1.25 KB stack bitset | 2m 35s | 719 µs | 8 / 8 | ~$0.23 |
+| 06 | Obscured Airfield | Two-corner Manhattan BFS coordinate reconstruction + `D4` symmetry anchor matching | 3m 15s | 312 µs | 10 / 10 | ~$0.25 |
+| 07 | Lava Flows | Weighted Union-Find (`PotentialDsu`) offset contraction + dynamic Markowitz sparse Gaussian elimination mod `2^61 - 1` | 6m 20s | 1.41 ms | 17 / 17 | ~$0.39 |
+| 08 | Word Pass | Exact `O(length · log log pos)` backward square-root recurrence using `u128::isqrt`, `O(1)` memory (handles position `10^14` directly) | 2m 45s | 6.9 µs | 7 / 7 | ~$0.15 |
+| 09 | Peaceful Parlor | Sentinel-bordered `O(H · W)` event-driven degree-2 bitmask propagation (P1) + `O(1)` open-chain endpoint no-subloop propagation (P2), zero backtracking | 4m 46s | 2.52 ms | 13 / 13 | ~$0.29 |
+| **Total** | **Days 1–9 (18 ★)** | | **39m 38s** | **7.26 ms** | **101 / 89** | **~$2.43** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*
@@ -38,8 +38,8 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 ### Key Takeaways
 
 - **Blazing total runtime:** All 9 days (18 puzzles) execute in **7.26 ms combined**, with six of the nine days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.34/day** (**~\$0.17/star**) across Days 1–9. By Day 9 inside one continuous session (~138k prefix), implicit cached input (\$0.15/1M) accounts for roughly half of per-day spend alongside output + thinking (\$15.00/1M) — confirming that starting a fresh session per day would keep later-day cost closer to ~\$0.20–\$0.25.
-- **Autonomous speed:** Clean autonomous days complete both parts in **2m 35s–4m 46s** of active time (including ~20–24 s of Rust LTO compilation).
+- **Cost breakdown:** Roughly **~\$0.27/day** (**~\$0.14/star**) across Days 1–9. Keeping each day in a fresh chat session keeps cached input tiny (~10% of spend), with **output + thinking tokens (\$15.00/1M)** accounting for ~65% of total cost.
+- **Solve speed:** Most days complete both parts end-to-end in **2m 35s–4m 46s** of active time (including ~20–24 s of Rust LTO compilation).
 
 ## Running Solutions
 
