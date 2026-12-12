@@ -32,7 +32,8 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 | 09 | Peaceful Parlor | Sentinel-bordered `O(H · W)` event-driven degree-2 bitmask propagation (P1) + `O(1)` open-chain endpoint no-subloop propagation (P2), zero backtracking | 4m 46s | 2.52 ms | 13 / 13 | ~$0.29 |
 | 10 | Icy Expanse | Single-pass goal-rooted tree BFS (P1) + Dial's bucketed A* with exact pairwise PDB, branchless flat-arena lazy Tree-SCS heuristic, and open-addressed `StateMap` (P2) | 8m 15s‡ | 5.35 ms | 18 / 22 | ~$0.42 |
 | 11 | Sprawling Warehouse | Single-pass byte-parsed interpreter (P1) + non-branching `O(N²)` backward prefix-count recurrence with per-step `Δ` constants and `O(1)` bounding-box / full-density short-circuits (P2) | 5m 25s | 43.9 µs | 14 / 17 | ~$0.30 |
-| **Total** | **Days 1–11 (22 ★)** | | **53m 18s** | **12.65 ms** | **133 / 128** | **~$3.15** |
+| 12 | Unfathomable Workshop | Boundary-port midpoint induction + super-node acyclicity contraction into sparse linear-rule DP with Dijkstra fallback (P1) + 24★ finale (P2) | 5m 44s | 1.57 ms | 21 / 25 | ~$0.35 |
+| **Total** | **Days 1–12 (24 ★)** | | **59m 02s** | **14.22 ms** | **154 / 153** | **~$3.50** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*  
@@ -40,9 +41,9 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 
 ### Key Takeaways
 
-- **Blazing total runtime:** All 11 days (22 puzzles) execute in **12.65 ms combined**, with seven of the eleven days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.29/day** (**~\$0.14/star**) across Days 1–11. Keeping each day in a fresh chat session keeps cached input tiny (~10% of spend), with **output + thinking tokens (\$15.00/1M)** accounting for ~65% of total cost.
-- **Solve speed:** Most days complete both parts end-to-end in **2m 35s–5m 25s** of active time (including ~20–24 s of Rust LTO compilation), with occasional ~2–3 min optimization passes on the heaviest search days.
+- **Blazing total runtime:** All 12 days (24 ★) execute in **14.22 ms combined**, with seven of the twelve days running in under **1 millisecond**.
+- **Cost breakdown:** Roughly **~\$0.29/day** (**~\$0.15/star**) across all 12 days (**~\$3.50 total**). Keeping each day in a fresh chat session keeps cached input tiny (~10% of spend), with **output + thinking tokens (\$15.00/1M)** accounting for ~65% of total cost.
+- **Solve speed:** Complete Advent of Code 2026 solved in **59m 02s** of total active time (~4m 55s/day average, including ~20–24 s of Rust LTO compilation per day), with most days finishing in **2m 35s–5m 44s**.
 
 ## Running Solutions
 
