@@ -31,7 +31,8 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 | 08 | Word Pass | Exact `O(length · log log pos)` backward square-root recurrence using `u128::isqrt`, `O(1)` memory (handles position `10^14` directly) | 2m 45s | 6.9 µs | 7 / 7 | ~$0.15 |
 | 09 | Peaceful Parlor | Sentinel-bordered `O(H · W)` event-driven degree-2 bitmask propagation (P1) + `O(1)` open-chain endpoint no-subloop propagation (P2), zero backtracking | 4m 46s | 2.52 ms | 13 / 13 | ~$0.29 |
 | 10 | Icy Expanse | Single-pass goal-rooted tree BFS (P1) + Dial's bucketed A* with exact pairwise PDB, branchless flat-arena lazy Tree-SCS heuristic, and open-addressed `StateMap` (P2) | 8m 15s‡ | 5.35 ms | 18 / 22 | ~$0.42 |
-| **Total** | **Days 1–10 (20 ★)** | | **47m 53s** | **12.61 ms** | **119 / 111** | **~$2.85** |
+| 11 | Sprawling Warehouse | Single-pass byte-parsed interpreter (P1) + non-branching `O(N²)` backward prefix-count recurrence with per-step `Δ` constants and `O(1)` bounding-box / full-density short-circuits (P2) | 5m 25s | 43.9 µs | 14 / 17 | ~$0.30 |
+| **Total** | **Days 1–11 (22 ★)** | | **53m 18s** | **12.65 ms** | **133 / 128** | **~$3.15** |
 
 *\*Cost figures are estimates computed from the official Gemini 4 Neon paid-tier pricing above (exact token telemetry is not exposed inside the sandbox).*  
 *†Includes an extra ~2m 20s optimization pass that reduced Day 3's combined runtime from 3.27 ms down to 1.35–1.56 ms (~2.4× speedup).*  
@@ -39,9 +40,9 @@ These solutions are built collaboratively with **Antigravity**, powered by **Gem
 
 ### Key Takeaways
 
-- **Blazing total runtime:** All 10 days (20 puzzles) execute in **12.61 ms combined**, with six of the ten days running in under **1 millisecond**.
-- **Cost breakdown:** Roughly **~\$0.29/day** (**~\$0.14/star**) across Days 1–10. Keeping each day in a fresh chat session keeps cached input tiny (~10% of spend), with **output + thinking tokens (\$15.00/1M)** accounting for ~65% of total cost.
-- **Solve speed:** Most days complete both parts end-to-end in **2m 35s–5m 22s** of active time (including ~20–24 s of Rust LTO compilation), with occasional ~2–3 min optimization passes on the heaviest search days.
+- **Blazing total runtime:** All 11 days (22 puzzles) execute in **12.65 ms combined**, with seven of the eleven days running in under **1 millisecond**.
+- **Cost breakdown:** Roughly **~\$0.29/day** (**~\$0.14/star**) across Days 1–11. Keeping each day in a fresh chat session keeps cached input tiny (~10% of spend), with **output + thinking tokens (\$15.00/1M)** accounting for ~65% of total cost.
+- **Solve speed:** Most days complete both parts end-to-end in **2m 35s–5m 25s** of active time (including ~20–24 s of Rust LTO compilation), with occasional ~2–3 min optimization passes on the heaviest search days.
 
 ## Running Solutions
 
